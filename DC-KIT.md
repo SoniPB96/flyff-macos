@@ -73,7 +73,10 @@ tools/make_app.sh --name "Dragon Crusade" --id one.dragon-crusade.client --versi
   headless test driver) needs JIT and therefore does not run in a hardened app; test hardened builds on Metal.
 - Without game data the app now stops with "Game data missing" instead of letting `CResFile::ScanResource` walk the
   disk from `/` (Finder's working directory).
-- Needs an Apple Developer account (99 USD/year). Without notarization players must right-click → Open.
+- Notarization needs an Apple Developer account (99 USD/year). Without it the ad hoc signed app still runs, but a
+  browser download is blocked on first start: since macOS 15 players allow it once in System Settings → Privacy &
+  Security → "Open Anyway" (or `xattr -dr com.apple.quarantine <app>`). Downloads via curl or a script are not
+  quarantined and open without a prompt.
 
 ## Rules for working on a package (in addition to README.md)
 
