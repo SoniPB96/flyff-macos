@@ -1,0 +1,2 @@
+compat/src/net_dpsock.cpp
+compat/src/net_winsock.cpp

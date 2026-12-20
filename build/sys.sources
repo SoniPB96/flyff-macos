@@ -1,0 +1,4 @@
+# sys package (DC kit): built-in DLL table, XInput, shlwapi, shell32, UxTheme, OLEACC (test: tests/run_sys_test.sh)
+# The registry lives in compat/src/misc_win32.cpp (sound.sources), the module lookup in kernel_fs.cpp.
+compat/src/sys_win32.cpp
+compat/src/sys_xinput.cpp

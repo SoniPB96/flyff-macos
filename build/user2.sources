@@ -1,0 +1,4 @@
+# user2 package (DC kit): MsgWaitForMultipleObjects, monitors, display devices, gamma, layered/flash, EnumWindows,
+# OleInitialize, CWinThread/AfxBeginThread (test: tests/run_user2_test.sh). Hooks into user_win.cpp; GetModuleFileName in kernel_fs.cpp.
+compat/src/user2_win.cpp
+compat/src/user2_mac.mm

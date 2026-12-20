@@ -1,0 +1,6 @@
+compat/src/d3dx9_math.cpp
+compat/src/d3dx9_tex.cpp
+compat/src/d3dx9_shader.cpp
+compat/src/d3dx9_rcdata.cpp
+compat/src/d3dx9_core.cpp
+compat/src/d3dx9_effect.cpp

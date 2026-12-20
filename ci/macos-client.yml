@@ -1,0 +1,73 @@
+# GitHub Actions workflow template: builds the macOS client app from a PRIVATE game repository.
+# Copy to <your repo>/.github/workflows/macos-client.yml. Your source never leaves your private repo and runner.
+#
+# Expected layout of your repository:
+#   <src>/                 your client sources (_Common, Neuz, …), already integrated with tools/integrate.sh
+#   macport-sources.txt    written by tools/integrate.sh
+#   macport/               this port layer as a git submodule (git submodule add <url> macport)
+# Repository settings: if the macport repository is private, add a read-only token as secret MACPORT_TOKEN.
+name: macOS client
+on:
+  push:
+    branches: [macport]
+  workflow_dispatch:
+
+env:
+  SRC_DIR: Source                         # your source folder (the one with _Common and Neuz)
+  APP_NAME: Dragon Crusade
+  APP_ID: one.dragon-crusade.client
+  EXTRA_CFLAGS: ""                        # e.g. "-I$GITHUB_WORKSPACE/Source/WebView2/include"
+
+jobs:
+  build:
+    runs-on: macos-15                     # Apple Silicon runner
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          token: ${{ secrets.MACPORT_TOKEN || github.token }}
+
+      - name: Homebrew packages
+        run: brew install sdl3 pkg-config mesa vulkan-loader
+
+      - name: Cache third-party builds (DXVK, glslang, Vulkan runtime, Lua, WebView2 header)
+        uses: actions/cache@v4
+        with:
+          path: |
+            macport/deps/dxvk-install
+            macport/deps/tools-venv
+            macport/deps/tools
+            macport/deps/vk
+            macport/deps/lua-5.1.5
+            macport/deps/webview2
+          key: macport-deps-${{ hashFiles('macport/deps/*.sh', 'macport/deps/*.patch') }}
+
+      - name: Third-party dependencies
+        working-directory: macport
+        run: |
+          [ -d deps/dxvk-install ] || deps/build_dxvk.sh
+          [ -d deps/vk ]           || deps/setup_vulkan_runtime.sh
+          [ -d deps/lua-5.1.5 ]    || deps/fetch_lua.sh
+          [ ! -x deps/fetch_webview2.sh ] || [ -d deps/webview2 ] || deps/fetch_webview2.sh
+
+      - name: Build client
+        run: |
+          make -C macport -j"$(sysctl -n hw.ncpu)" \
+            FF_SRC="$GITHUB_WORKSPACE/$SRC_DIR" FF_SOURCES="$GITHUB_WORKSPACE/macport-sources.txt" \
+            FF_EXTRA_CFLAGS="$EXTRA_CFLAGS"
+
+      - name: Port tests
+        working-directory: macport
+        run: for t in tests/run_*_test.sh; do case $t in *gui*) continue ;; esac; bash "$t"; done
+
+      - name: Package app
+        run: |
+          macport/tools/make_app.sh --name "$APP_NAME" --id "$APP_ID" --version "${GITHUB_REF_NAME}-${GITHUB_RUN_NUMBER}" --out dist
+          ditto -c -k --keepParent "dist/$APP_NAME.app" "dist/$APP_NAME-macOS.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-client
+          path: dist/*.zip
+          retention-days: 14

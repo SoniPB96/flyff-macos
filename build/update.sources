@@ -1,0 +1,4 @@
+# update package (DC kit): keeps the game data current from the patch server (test: tests/run_update_test.sh).
+# Interface: compat/ff_update.h. Both files use system headers (curl, zlib, AppKit): no prefix. Link: -lcurl -lz.
+compat/src/update.cpp plain
+compat/src/update_mac.mm

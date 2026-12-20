@@ -1,0 +1,3 @@
+compat/src/img_core.cpp
+compat/src/img_gdiplus.cpp
+compat/src/img_wic.cpp

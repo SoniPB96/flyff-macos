@@ -1,0 +1,20 @@
+# build output (the *.sources / *.exclude lists in build/ are part of the project)
+/build/*
+!/build/*.sources
+!/build/*.exclude
+!/build/agent_owned.re
+
+# third-party checkouts and build results recreated by the scripts in deps/
+/deps/*
+!/deps/*.sh
+!/deps/dxvk-macos.patch
+
+# test binaries and generated images
+/tests/out/
+/tests/d3d9_smoke
+/tests/*.dSYM/
+
+# local helper for shells without working name resolution
+/tools/dnsproxy.py
+
+.DS_Store

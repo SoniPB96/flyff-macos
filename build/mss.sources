@@ -1,0 +1,2 @@
+# Miles Sound System stream API (compat/ff_api_mss.h) - compiled without the prefix: it includes no game header
+compat/src/sound_mss.cpp plain

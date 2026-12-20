@@ -1,0 +1,36 @@
+# Compiler flags for the client sources (one per line; used by Makefile and tools).
+# @MACPORT@ is replaced by the absolute path of this folder; -I. etc. are relative to <game>/Program/Neuz.
+-std=gnu++14
+-arch
+arm64
+-fms-extensions
+-fms-compatibility
+-fms-compatibility-version=19.29
+-fgnuc-version=4.2.1
+-fdelayed-template-parsing
+-fno-strict-aliasing
+-fsigned-char
+-fwrapv
+-w
+-Wno-c++11-narrowing
+-Wno-reserved-user-defined-literal
+-Wno-register
+-DWIN32
+-D_WINDOWS
+-DNDEBUG
+-DNO_GAMEGUARD
+-DDXVK_WSI_SDL3
+-include
+@MACPORT@/compat/ff_prefix.h
+-I@MACPORT@/compat
+-I@MACPORT@/deps/dxvk-install/include/dxvk
+-I.
+-I../../Resource
+-I../_Multimedia
+-I../_DirectX
+-I../_Common
+-I../_Interface
+-I../_Network/Misc/Include
+-I../_Network
+-I../_Network/Mcl/Include
+-I../_Network/Net/Include

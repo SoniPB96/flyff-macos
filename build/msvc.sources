@@ -1,0 +1,2 @@
+# msvc package: virtual CPUID, SEH emulation, MSVC CRT secure functions (decl: compat/ff_api_msvc.h, test: tests/run_msvc_test.sh)
+compat/src/msvc_crt.cpp

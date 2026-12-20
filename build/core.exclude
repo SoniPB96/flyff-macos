@@ -1,0 +1,1 @@
+_Common/Colosseum.cpp   # includes WORLDSERVER/User.h; revisit if the link reports symbols missing from it

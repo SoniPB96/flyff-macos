@@ -1,0 +1,15 @@
+# Pointer casts the integrated base tree keeps on purpose (tools/autofix.sh does not touch or report them).
+# <file relative to Program/> <md5 of the whitespace-collapsed source line, 12 hex> <line, informational>
+_DirectX/d3dapp.cpp aa5f02296b74 233
+_DirectX/d3dfont.cpp 3be8a4bdd693 990
+_Interface/WndCommunication.cpp 8a2e29c0378a 234
+_Interface/WndCommunication.cpp e49a9456c05c 242
+_Interface/WndEditCtrl.cpp 80761e7dd2c9 823
+_Interface/WndEditCtrl.cpp 969d631e5b31 1368
+_Interface/WndEditCtrl.cpp 1b39e01a0983 1910
+_Interface/WndEditCtrl.cpp e1c45d24126f 1981
+_Interface/WndEditCtrl.cpp 1244c1fb1246 2041
+_Network/CmnHdr.h bbccfb556452 437
+_Network/Net/Include/clientsock.h 57937c90e5b7 40
+_Network/Net/Include/clientsocke.h 57937c90e5b7 30
+_Network/Net/Src/crc.cpp f007d3828bba 35

@@ -1,0 +1,8 @@
+# kext package (DC kit): kernel32 functions DC imports that the other packages lack (test: tests/run_kext_test.sh).
+# Declarations: compat/ff_api_kext.h. kext_native.cpp needs system headers outside ff_prefix.h's list: no prefix.
+compat/src/kext_volume.cpp
+compat/src/kext_file.cpp
+compat/src/kext_sync.cpp
+compat/src/kext_sys.cpp
+compat/src/kext_nls.cpp
+compat/src/kext_native.cpp plain

@@ -1,0 +1,4 @@
+compat/src/user_win.cpp
+compat/src/user_cursor.cpp
+compat/src/user_misc.cpp
+compat/src/app_main.cpp

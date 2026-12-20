@@ -1,0 +1,6 @@
+compat/src/sound_miniaudio.mm
+compat/src/sound_dsutil.cpp
+compat/src/sound_music.cpp
+compat/src/sound_script.cpp
+compat/src/misc_win32.cpp
+compat/src/misc_game.cpp

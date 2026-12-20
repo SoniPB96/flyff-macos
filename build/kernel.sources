@@ -1,0 +1,4 @@
+compat/src/kernel_crt.cpp
+compat/src/kernel_handles.cpp
+compat/src/kernel_fs.cpp
+compat/src/afx.cpp

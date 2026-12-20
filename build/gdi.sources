@@ -1,0 +1,2 @@
+compat/src/gdi_api.cpp
+compat/src/gdi_coretext.mm
